@@ -11,9 +11,9 @@ connectDB();
 
 app.use(express.json());
 
-// CORS (igual que antes)
+// CORS (configurado para el frontend en Render)
 app.use((req, res, next) => {
-    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Origin', 'https://flowtasks-sykt.onrender.com'); // 👈 tu frontend
     res.header('Access-Control-Allow-Headers', 'Authorization, Content-Type');
     res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     if (req.method === 'OPTIONS') return res.sendStatus(200);
